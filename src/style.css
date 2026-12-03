@@ -7,3 +7,12 @@
   text-decoration: line-through;
   opacity: 0.6;
 }
+
+.aprobado {
+  color: #1b6b3a;
+  font-weight: 600;
+}
+
+.suspenso {
+  color: #a62626;
+}
