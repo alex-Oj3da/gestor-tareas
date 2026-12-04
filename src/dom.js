@@ -5,24 +5,40 @@ import { contarPendientes, contarCompletadas } from "./tareas.js";
 export function render() {
   const lista = document.querySelector("#lista");
   const resumen = document.querySelector("#resumen");
+  const btnLimpiar = document.querySelector("#btn-limpiar");
 
-  // 1. Vaciamos la lista para repintar desde cero
   lista.replaceChildren();
 
-  // 2. Un li por cada tarea del estado
   for (const tarea of estado.tareas) {
     const li = document.createElement("li");
-    li.textContent = tarea.texto;
+    li.dataset.id = String(tarea.id);
 
     if (tarea.completada) {
       li.classList.add("completada");
     }
 
+    const span = document.createElement("span");
+    span.textContent = tarea.texto;
+
+    const btnToggle = document.createElement("button");
+    btnToggle.type = "button";
+    btnToggle.textContent = tarea.completada ? "Desmarcar" : "Completar";
+    btnToggle.dataset.accion = "toggle";
+
+    const btnBorrar = document.createElement("button");
+    btnBorrar.type = "button";
+    btnBorrar.textContent = "✕";
+    btnBorrar.dataset.accion = "borrar";
+
+    li.append(span, btnToggle, btnBorrar);
     lista.append(li);
   }
 
-  // 3. Sincronizamos el resumen
-  const completadas = contarCompletadas(estado.tareas);
   const pendientes = contarPendientes(estado.tareas);
+  const completadas = contarCompletadas(estado.tareas);
   resumen.textContent = `${completadas} completadas · ${pendientes} pendientes`;
+
+  if (btnLimpiar) {
+    btnLimpiar.disabled = completadas === 0;
+  }
 }

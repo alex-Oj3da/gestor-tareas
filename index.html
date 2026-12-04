@@ -2,15 +2,35 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestor de tareas</title>
   </head>
   <body>
     <div id="app">
-      <h1></h1>
+      <h1>Gestor de tareas</h1>
+      <button id="btn-tema" type="button">🌙 Modo oscuro</button>
       <p id="resumen"></p>
+
+      <form id="form-tarea">
+        <input
+          type="text"
+          id="input-tarea"
+          placeholder="¿Qué necesitas hacer?"
+          autocomplete="off"
+        />
+        <button type="submit">Añadir</button>
+      </form>
+      <p id="error-form" aria-live="polite"></p>
+
+      <button id="btn-limpiar" type="button">🧹 Borrar completadas</button>
+
       <ul id="lista"></ul>
+
+      <section id="notas">
+        <h2>Notas</h2>
+        <ul id="lista-notas"></ul>
+        <p id="resumen-notas"></p>
+      </section>
     </div>
 
     <script type="module" src="/src/main.js"></script>
